@@ -95,7 +95,8 @@ const VelocityControl: React.FC<{ channel: number }> = ({ channel }) => {
   );
 };
 
-const CHANNELS = Array.from({ length: 16 });
+// YM2149 is strictly 3-voice polyphonic, constraining channels to 1-3
+const CHANNELS = Array.from({ length: 3 });
 
 export const GlobalSettings: React.FC = () => {
   const [channel, setChannel] = usePatchState('globalChannel', '1');
