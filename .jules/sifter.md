@@ -7,3 +7,5 @@
 ## 2026-05-07 - [Audit Finding] Observation: `Arpeggiator.tsx` mapped Arp Pattern (CC 6) index 0-15 directly to the MIDI value without scaling. Correction: Updated `arpPattern` `usePatchState` callback to use `mapRange` to distribute the 16 patterns across the full 0-127 MIDI CC range as required by the firmware.
 
 ## 2026-05-10 - [Audit Finding] Observation: `GlobalSettings.tsx` implemented `globalVelocity` (CC 4) as a boolean toggle (`127` or `0`), which hallucinated a binary restriction on a continuous hardware parameter (0-127). Correction: Replaced the toggle with a `VelocityControl` slider to accurately reflect the 0-127 range supported by the firmware.
+
+## 2026-05-22 - [Audit Finding] Observation: `GlobalSettings.tsx` allowed selection of 16 channels, hallucinating support beyond the hardware's 3-voice polyphony limit. Correction: Fixed by limiting `CHANNELS` array length from 16 to 3, restricting user selection to Channels 1, 2, and 3.

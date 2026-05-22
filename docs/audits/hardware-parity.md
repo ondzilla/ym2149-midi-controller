@@ -50,3 +50,10 @@
 ## Findings (2026-05-10)
 - `GlobalSettings.tsx` implemented Velocity Sensitivity as a boolean toggle, sending either `127` or `0`, which hides the hardware capability to adjust sensitivity across a 1-127 range.
 - Refactored `GlobalSettings.tsx` to replace the toggle with a `VelocityControl` slider, correctly sending the continuous 0-127 value for CC 4.
+
+## Target: Channel Constraints in GlobalSettings
+- Hardware polyphony constraint verified.
+
+## Findings
+- `GlobalSettings.tsx` allowed selection of 16 channels, hallucinating support beyond the hardware's 3-voice polyphony limit.
+- Fixed by limiting `CHANNELS` array length from 16 to 3, restricting user selection to Channels 1, 2, and 3.
