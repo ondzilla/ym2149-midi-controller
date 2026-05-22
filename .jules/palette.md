@@ -33,3 +33,6 @@
 ## 2026-05-15 - [Component Layout Hierarchy]
 **Learning:** In a modular dashboard, placing high-interaction UI components (like the Expression Pad) higher up in the grid ensures that any state changes affecting other components remain visible to the user.
 **Action:** Prioritize the spatial placement of primary modulation controls above the modules they influence.
+## 2026-05-16 - [Grid-based Sequencer Accessibility]
+**Learning:** For grid-based sequencer components, screen reader users cannot perceive the active/inactive state of a step purely from visual colors (e.g. `bg-primary`). Adding `aria-pressed={isActive}` ensures that step toggle buttons accurately communicate their on/off state to assistive technologies.
+**Action:** Always add `aria-pressed={isActive}` to step toggle buttons within grid-based sequencer components to maintain parity between visual and programmatic state.
