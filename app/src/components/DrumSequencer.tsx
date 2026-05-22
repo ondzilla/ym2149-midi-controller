@@ -119,6 +119,7 @@ export const DrumSequencer: React.FC = () => {
                 <button
                   key={colIndex}
                   onClick={() => toggleStep(rowIndex, colIndex)}
+                  aria-pressed={isActive}
                   className={`aspect-square border transition-colors ${
                     isActive
                       ? 'bg-primary border-primary shadow-[0_0_8px_var(--primary)]'
