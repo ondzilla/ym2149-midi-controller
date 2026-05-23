@@ -54,15 +54,15 @@ describe('TopBar', () => {
     expect(mockOnOpenSettings).toHaveBeenCalledTimes(1);
   });
 
-  it('should send CC 123 to all 16 channels when panic button is clicked', async () => {
+  it('should send CC 123 to all 3 channels when panic button is clicked', async () => {
     render(<TopBar onOpenSettings={vi.fn()} />);
     const panicBtn = screen.getByRole('button', { name: /all notes off \(panic\)/i });
 
     await userEvent.click(panicBtn);
 
-    expect(midiService.sendCC).toHaveBeenCalledTimes(16);
+    expect(midiService.sendCC).toHaveBeenCalledTimes(3);
 
-    for (let i = 1; i <= 16; i++) {
+    for (let i = 1; i <= 3; i++) {
       expect(midiService.sendCC).toHaveBeenCalledWith(i, 123, 0);
     }
   });

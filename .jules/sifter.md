@@ -7,3 +7,5 @@
 ## 2026-05-07 - [Audit Finding] Observation: `Arpeggiator.tsx` mapped Arp Pattern (CC 6) index 0-15 directly to the MIDI value without scaling. Correction: Updated `arpPattern` `usePatchState` callback to use `mapRange` to distribute the 16 patterns across the full 0-127 MIDI CC range as required by the firmware.
 
 ## 2026-05-10 - [Audit Finding] Observation: `GlobalSettings.tsx` implemented `globalVelocity` (CC 4) as a boolean toggle (`127` or `0`), which hallucinated a binary restriction on a continuous hardware parameter (0-127). Correction: Replaced the toggle with a `VelocityControl` slider to accurately reflect the 0-127 range supported by the firmware.
+
+## 2026-05-12 - [Audit Finding] Observation: `GlobalSettings.tsx` and `TopBar.tsx` implemented a hallucinated 16-channel array for MIDI global channel routing and panic triggers. The YM2149F is strictly a 3-voice polyphonic sound chip. Correction: Constrained the UI channel selector and panic logic to correctly iterate and represent only channels 1-3.

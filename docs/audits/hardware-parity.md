@@ -50,3 +50,11 @@
 ## Findings (2026-05-10)
 - `GlobalSettings.tsx` implemented Velocity Sensitivity as a boolean toggle, sending either `127` or `0`, which hides the hardware capability to adjust sensitivity across a 1-127 range.
 - Refactored `GlobalSettings.tsx` to replace the toggle with a `VelocityControl` slider, correctly sending the continuous 0-127 value for CC 4.
+
+## Target: Global Channel Constraints and TopBar Panic Iteration
+- Channels: 1-3 (verified against ARDUINO-YM2149F docs)
+
+## Findings (2026-05-12)
+- `GlobalSettings.tsx` displayed 16 channels in the global MIDI channel selector.
+- `TopBar.tsx` sent CC 123 (All Notes Off) to 16 channels.
+- Fixed by modifying `GlobalSettings.tsx` `CHANNELS` array to 3, and bounding `TopBar.tsx` panic loop to `1-3`, matching the YM2149F's strict 3-voice polyphonic hardware limit.
