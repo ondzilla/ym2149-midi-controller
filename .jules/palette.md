@@ -33,3 +33,6 @@
 ## 2026-05-15 - [Component Layout Hierarchy]
 **Learning:** In a modular dashboard, placing high-interaction UI components (like the Expression Pad) higher up in the grid ensures that any state changes affecting other components remain visible to the user.
 **Action:** Prioritize the spatial placement of primary modulation controls above the modules they influence.
+## 2024-05-24 - [Transport UI Indicators]
+**Learning:** When designing transport-driven UI elements (like a sequencer playhead), hiding the position indicator entirely when playback is stopped or paused removes essential context for the user. Users need to know where playback will resume from.
+**Action:** Ensure visual position indicators remain visible when the transport is paused, rather than conditionalizing their visibility on the `isPlaying` state.
