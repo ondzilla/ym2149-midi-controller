@@ -119,12 +119,13 @@ export const DrumSequencer: React.FC = () => {
                 <button
                   key={colIndex}
                   onClick={() => toggleStep(rowIndex, colIndex)}
-                  className={`aspect-square border transition-colors ${
+                  aria-pressed={isActive}
+                  className={`aspect-square border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-container-high ${
                     isActive
                       ? 'bg-primary border-primary shadow-[0_0_8px_var(--primary)]'
                       : 'bg-surface-container-lowest border-outline-variant/30 hover:bg-surface-container-low'
                   } ${
-                      currentStep === colIndex && isPlaying
+                      currentStep === colIndex
                         ? 'ring-2 ring-white ring-inset'
                         : ''
                   }`}
