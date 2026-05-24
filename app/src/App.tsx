@@ -12,6 +12,7 @@ import { BackgroundTraces } from './components/layout/BackgroundTraces';
 import { GamepadController } from './components/GamepadController';
 import { VoiceController } from './components/VoiceController';
 import { ThereminCam } from './components/ThereminCam';
+import { InfiniteModulatorPad } from './components/InfiniteModulatorPad';
 import { SettingsOverlay } from './components/layout/SettingsOverlay';
 import { QwertyKeyboard } from './components/QwertyKeyboard';
 import { MidiPaint } from './components/MidiPaint';
@@ -27,6 +28,7 @@ export default function App() {
   const [experimentalQwertyPiano] = usePatchState('experimentalQwertyPiano', false);
   const [experimentalMidiPaint] = usePatchState('experimentalMidiPaint', false);
   const [experimentalDrumSequencer] = usePatchState('experimentalDrumSequencer', false);
+  const [experimentalInfiniteModulator] = usePatchState('experimentalInfiniteModulator', false);
   const [experimentalLocalAudio] = usePatchState('experimentalLocalAudio', false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
 
@@ -110,6 +112,12 @@ export default function App() {
           {experimentalDrumSequencer && (
             <div className="col-span-12">
               <DrumSequencer />
+            </div>
+          )}
+
+          {experimentalInfiniteModulator && (
+            <div className="col-span-12 xl:col-span-6">
+              <InfiniteModulatorPad />
             </div>
           )}
 
