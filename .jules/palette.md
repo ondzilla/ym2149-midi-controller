@@ -33,3 +33,10 @@
 ## 2026-05-15 - [Component Layout Hierarchy]
 **Learning:** In a modular dashboard, placing high-interaction UI components (like the Expression Pad) higher up in the grid ensures that any state changes affecting other components remain visible to the user.
 **Action:** Prioritize the spatial placement of primary modulation controls above the modules they influence.
+## 2025-05-16 - [Sequencer Playhead Visibility]
+**Learning:** Hiding the playhead indicator (`ring-white`) completely when a transport sequencer is paused removes context for sighted users regarding where playback stopped or where it will resume.
+**Action:** Always ensure visual position indicators remain visible (e.g., using a semi-transparent state like `ring-white/50`) when the transport is paused.
+
+## 2025-05-16 - [Sequencer Step Toggle Accessibility]
+**Learning:** Grid-based sequencer step toggles functioning as switches must explicitly communicate their active state to screen readers.
+**Action:** Always add `aria-pressed={isActive}` to step toggle buttons to accurately communicate their on/off state.
