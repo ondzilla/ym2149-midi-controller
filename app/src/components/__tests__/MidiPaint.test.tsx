@@ -30,7 +30,7 @@ HTMLCanvasElement.prototype.getContext = vi.fn(() => ({
   transform: vi.fn(),
   rect: vi.fn(),
   clip: vi.fn(),
-})) as any;
+})) as unknown as (contextId: "2d" | "bitmaprenderer" | "webgl" | "webgl2", options?: unknown) => unknown;
 
 // Add missing pointer capture methods to jsdom
 HTMLElement.prototype.setPointerCapture = vi.fn();
