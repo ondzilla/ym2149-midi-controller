@@ -36,3 +36,7 @@
 ## 2026-05-18 - [Cache Canvas Context in requestAnimationFrame]
 **Learning:** Calling `canvas.getContext('2d')` inside a high-frequency loop like `requestAnimationFrame` forces the browser to look up and return the rendering context up to 60 times a second, which adds unnecessary overhead.
 **Action:** Always cache the `CanvasRenderingContext2D` instance using a `useRef` and reuse it across frames to save execution time and avoid redundant API calls.
+
+## 2026-05-20 - [Avoid Math.pow in requestAnimationFrame pixel processing]
+**Learning:** In high-frequency loops (like `requestAnimationFrame` pixel processing in `MidiPaint`), using `Math.pow(val, 2)` instead of direct multiplication `(val * val)` adds significant function call overhead. Calling it thousands of times per frame causes CPU spikes.
+**Action:** Always replace `Math.pow(val, 2)` with direct multiplication `(val * val)` in high-frequency paths to eliminate overhead and improve performance.
