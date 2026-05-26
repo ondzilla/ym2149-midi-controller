@@ -95,7 +95,8 @@ const VelocityControl: React.FC<{ channel: number }> = ({ channel }) => {
   );
 };
 
-const CHANNELS = Array.from({ length: 16 });
+// YM2149 only supports 3 channels (voices)
+const CHANNELS = [1, 2, 3];
 
 export const GlobalSettings: React.FC = () => {
   const [channel, setChannel] = usePatchState('globalChannel', '1');
@@ -176,9 +177,9 @@ export const GlobalSettings: React.FC = () => {
           onChange={handleChannel}
           className="absolute inset-0 opacity-0 cursor-pointer w-full h-full"
         >
-          {CHANNELS.map((_, i) => (
-            <option key={i + 1} value={String(i + 1)}>
-              {String(i + 1).padStart(2, '0')}
+          {CHANNELS.map((ch) => (
+            <option key={ch} value={String(ch)}>
+              {String(ch).padStart(2, '0')}
             </option>
           ))}
         </select>
