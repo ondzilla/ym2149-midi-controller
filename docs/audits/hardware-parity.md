@@ -50,3 +50,10 @@
 ## Findings (2026-05-10)
 - `GlobalSettings.tsx` implemented Velocity Sensitivity as a boolean toggle, sending either `127` or `0`, which hides the hardware capability to adjust sensitivity across a 1-127 range.
 - Refactored `GlobalSettings.tsx` to replace the toggle with a `VelocityControl` slider, correctly sending the continuous 0-127 value for CC 4.
+
+## Target: Global Channel Selection Constraints
+- Channel Limit: 3 voices (verified against ARDUINO-YM2149F docs)
+
+## Findings (2026-05-26)
+- `GlobalSettings.tsx` implemented standard 16-channel MIDI selection. This is a hallucinated UI feature, as the ARDUINO-YM2149F is strictly a 3-voice polyphonic sound chip.
+- Refactored `CHANNELS` array in `GlobalSettings.tsx` to explicitly restrict selection to channels 1, 2, and 3, aligning the UI with the hardware's 3-voice limitation.
