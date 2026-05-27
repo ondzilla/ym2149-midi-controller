@@ -36,3 +36,7 @@
 ## 2026-05-18 - [Cache Canvas Context in requestAnimationFrame]
 **Learning:** Calling `canvas.getContext('2d')` inside a high-frequency loop like `requestAnimationFrame` forces the browser to look up and return the rendering context up to 60 times a second, which adds unnecessary overhead.
 **Action:** Always cache the `CanvasRenderingContext2D` instance using a `useRef` and reuse it across frames to save execution time and avoid redundant API calls.
+
+## 2024-05-20 - [Math.pow function call overhead in high-frequency loops]
+**Learning:** Using `Math.pow(val, 2)` inside nested loops or high-frequency callbacks like `requestAnimationFrame` creates significant function call overhead. For example, iterating 16 channels 128 times per frame results in ~368,000 function calls per second.
+**Action:** Always replace `Math.pow(val, 2)` with direct multiplication `(val * val)` when calculating Euclidean distances or squares within hot paths to bypass function call overhead entirely.
