@@ -36,3 +36,6 @@
 ## 2026-05-18 - [Cache Canvas Context in requestAnimationFrame]
 **Learning:** Calling `canvas.getContext('2d')` inside a high-frequency loop like `requestAnimationFrame` forces the browser to look up and return the rendering context up to 60 times a second, which adds unnecessary overhead.
 **Action:** Always cache the `CanvasRenderingContext2D` instance using a `useRef` and reuse it across frames to save execution time and avoid redundant API calls.
+## 2026-05-19 - [Optimize Math.pow in high-frequency loops]
+**Learning:** Using `Math.pow(val, 2)` inside of a `requestAnimationFrame` hot loop, such as iterating over pixels or color distance matching, incurs unnecessary function call overhead which impacts CPU execution times and drops frame rates.
+**Action:** Replace `Math.pow(val, 2)` with direct multiplication `(val * val)` to eliminate the overhead and improve execution performance in high-frequency computational loops.
