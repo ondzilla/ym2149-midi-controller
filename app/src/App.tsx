@@ -36,9 +36,9 @@ export default function App() {
         
         // Auto-resume audio context if suspended, which requires a user gesture
         const resumeCtx = () => {
-            // @ts-ignore - reaching into service internals for convenience
+            // @ts-expect-error - ignore this for now - reaching into service internals for convenience
             if (localAudioService.ctx?.state === 'suspended') {
-                // @ts-ignore
+                // @ts-expect-error - ignore this for now
                 localAudioService.ctx.resume();
             }
         };
