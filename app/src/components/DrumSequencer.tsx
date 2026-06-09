@@ -130,6 +130,7 @@ export const DrumSequencer: React.FC = () => {
                   }`}
                   aria-label={`Toggle ${track.label} step ${colIndex + 1}`}
                   title={`Toggle ${track.label} step ${colIndex + 1}`}
+                  aria-pressed={isActive}
                 />
               ))}
             </div>
