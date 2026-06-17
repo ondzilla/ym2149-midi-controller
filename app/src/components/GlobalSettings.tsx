@@ -116,6 +116,7 @@ export const GlobalSettings: React.FC = () => {
   const [drumSequencer, setDrumSequencer] = usePatchState('experimentalDrumSequencer', false);
   const [localAudio, setLocalAudio] = usePatchState('experimentalLocalAudio', false);
   const [showMidiLog, setShowMidiLog] = usePatchState('showMidiLog', false);
+  const [infiniteRibbon, setInfiniteRibbon] = usePatchState('experimentalInfiniteRibbon', false);
 
   const handleChannel = (e: React.ChangeEvent<HTMLSelectElement>) => {
     setChannel(e.target.value);
@@ -156,6 +157,10 @@ export const GlobalSettings: React.FC = () => {
 
   const handleLocalAudio = () => {
     setLocalAudio(!localAudio);
+  };
+
+  const handleInfiniteRibbon = () => {
+    setInfiniteRibbon(!infiniteRibbon);
   };
 
   const handleMidiLog = () => {
@@ -305,6 +310,17 @@ export const GlobalSettings: React.FC = () => {
           activeColorClass="bg-primary"
           activeShadowClass="shadow-[0_0_10px_#8eff71]"
           activeTextColorClass="text-primary"
+        />
+        <SettingToggle
+          label="Infinite Ribbon"
+          isActive={infiniteRibbon}
+          onClick={handleInfiniteRibbon}
+          buttonText="Toggle Infinite Ribbon"
+          activeText="ENABLED"
+          inactiveText="DISABLED"
+          activeColorClass="bg-tertiary"
+          activeShadowClass="shadow-[0_0_10px_#ff9cf4]"
+          activeTextColorClass="text-tertiary"
         />
       </div>
     </>

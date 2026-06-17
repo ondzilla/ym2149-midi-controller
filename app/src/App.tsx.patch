@@ -1,0 +1,31 @@
+--- app/src/App.tsx
++++ app/src/App.tsx
+@@ -16,6 +16,7 @@
+ import { QwertyKeyboard } from './components/QwertyKeyboard';
+ import { MidiPaint } from './components/MidiPaint';
+ import { DrumSequencer } from './components/DrumSequencer';
++import { InfiniteRibbon } from './components/InfiniteRibbon';
+ import { usePatchState } from './hooks/usePatchState';
+ import { localAudioService } from './services/localAudioService';
+ import { useEffect } from 'react';
+@@ -28,6 +29,7 @@
+   const [experimentalMidiPaint] = usePatchState('experimentalMidiPaint', false);
+   const [experimentalDrumSequencer] = usePatchState('experimentalDrumSequencer', false);
+   const [experimentalLocalAudio] = usePatchState('experimentalLocalAudio', false);
++  const [experimentalInfiniteRibbon] = usePatchState('experimentalInfiniteRibbon', false);
+   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+
+   useEffect(() => {
+@@ -95,6 +97,12 @@
+             </div>
+           )}
+
++          {experimentalInfiniteRibbon && (
++            <div className="col-span-12 xl:col-span-6">
++              <InfiniteRibbon />
++            </div>
++          )}
++
+           <div className="col-span-12">
+             <DrumPads />
+           </div>
