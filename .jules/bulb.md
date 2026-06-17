@@ -48,3 +48,7 @@ Action: Proposed the "Infinite Pointer Modulator" experimental feature leveragin
 ## 2026-05-15 - Pointer Lock API for Unbounded MIDI Streams
 Learning: The HTML5 Pointer Lock API (`Element.requestPointerLock()`) provides a lightweight, dependency-free method to capture unbounded relative mouse movement (`movementX`, `movementY`). This works exceptionally well for generating continuous MIDI streams on desktop environments because it circumvents the physical limits of the screen edges, allowing for "infinite" rotary or ribbon-like gestures that traditional XY pads cannot support.
 Action: Proposed the "Infinite Ribbon Controller" experimental feature to map unbounded mouse motion to YM2149F CC parameters like Detune (CC 1) and Vibrato Depth (CC 3).
+
+## 2026-05-16 - Web Bluetooth API for Biometric MIDI Control
+Learning: The native Web Bluetooth API (`navigator.bluetooth`) provides a lightweight, zero-dependency method to connect to BLE peripherals (like heart rate monitors) and access GATT characteristics. This works exceptionally well for generating continuous MIDI CC control streams based on physical biometric data.
+Action: Proposed the "Bluetooth Heart Rate Modulator" experimental feature leveraging this API to map live heart rate data to YM2149F CC parameters like Detune (CC 1) and Vibrato Depth (CC 3).
