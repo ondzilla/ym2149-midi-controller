@@ -1,0 +1,20 @@
+--- app/src/components/GlobalSettings.tsx
++++ app/src/components/GlobalSettings.tsx
+@@ -285,6 +285,17 @@
+           activeShadowClass="shadow-[0_0_10px_#8eff71]"
+           activeTextColorClass="text-primary"
+         />
++        <SettingToggle
++          label="Infinite Ribbon"
++          isActive={infiniteRibbon}
++          onClick={handleInfiniteRibbon}
++          buttonText="Toggle Infinite Ribbon"
++          activeText="ENABLED"
++          inactiveText="DISABLED"
++          activeColorClass="bg-tertiary"
++          activeShadowClass="shadow-[0_0_10px_#ff9cf4]"
++          activeTextColorClass="text-tertiary"
++        />
+       </div>
+     </>
+   );
