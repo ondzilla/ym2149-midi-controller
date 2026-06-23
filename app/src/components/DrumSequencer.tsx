@@ -128,6 +128,7 @@ export const DrumSequencer: React.FC = () => {
                         ? 'ring-2 ring-white ring-inset'
                         : ''
                   }`}
+                  aria-pressed={isActive}
                   aria-label={`Toggle ${track.label} step ${colIndex + 1}`}
                   title={`Toggle ${track.label} step ${colIndex + 1}`}
                 />
