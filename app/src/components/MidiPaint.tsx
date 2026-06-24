@@ -31,7 +31,8 @@ const getClosestChannel = (r: number, g: number, b: number): number => {
   let closestChannel = 1;
   for (let i = 0; i < CHANNEL_COLORS.length; i++) {
     const [cr, cg, cb] = CHANNEL_COLORS[i];
-    const distance = Math.pow(r - cr, 2) + Math.pow(g - cg, 2) + Math.pow(b - cb, 2);
+    // ⚡ Bolt Optimization: Replace Math.pow with direct multiplication to eliminate function call overhead in high-frequency loops
+    const distance = (r - cr) * (r - cr) + (g - cg) * (g - cg) + (b - cb) * (b - cb);
     if (distance < minDistance) {
       minDistance = distance;
       closestChannel = i + 1;
