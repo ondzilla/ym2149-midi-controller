@@ -118,6 +118,7 @@ export const DrumSequencer: React.FC = () => {
               {grid[rowIndex].map((isActive, colIndex) => (
                 <button
                   key={colIndex}
+                  aria-pressed={isActive}
                   onClick={() => toggleStep(rowIndex, colIndex)}
                   className={`aspect-square border transition-colors ${
                     isActive
