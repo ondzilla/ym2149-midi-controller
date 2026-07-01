@@ -48,3 +48,7 @@ Action: Proposed the "Infinite Pointer Modulator" experimental feature leveragin
 ## 2026-05-15 - Pointer Lock API for Unbounded MIDI Streams
 Learning: The HTML5 Pointer Lock API (`Element.requestPointerLock()`) provides a lightweight, dependency-free method to capture unbounded relative mouse movement (`movementX`, `movementY`). This works exceptionally well for generating continuous MIDI streams on desktop environments because it circumvents the physical limits of the screen edges, allowing for "infinite" rotary or ribbon-like gestures that traditional XY pads cannot support.
 Action: Proposed the "Infinite Ribbon Controller" experimental feature to map unbounded mouse motion to YM2149F CC parameters like Detune (CC 1) and Vibrato Depth (CC 3).
+
+## 2026-05-16 - WebHID API for Legacy Controller Mapping
+Learning: The native WebHID API (`navigator.hid`) provides direct browser access to legacy hardware like the Wii Remote. This works exceptionally well for generating a continuous stream of MIDI data from vintage physical controllers, allowing us to map complex raw HID byte reports to usable sensor data using a lightweight parser.
+Action: Proposed the "Wii Remote WebHID Modulator" experimental feature leveraging this API to map accelerometer data to YM2149F CC 1 and CC 3.
